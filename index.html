@@ -7,6 +7,13 @@
   <link rel="icon" href="data:," />
   <title>ניר בירמן | סוכן פנסיוני ומתכנן פרישה</title>
   <meta name="description" content="ניר בירמן - סוכן פנסיוני ומתכנן פרישה. עושים סדר בפנסיה, בביטוחים ובמיסוי הפרישה, בגובה העיניים ובלי אותיות קטנות." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="he_IL" />
+  <meta property="og:site_name" content="ניר בירמן" />
+  <meta property="og:title" content="ניר בירמן | סוכן פנסיוני ומתכנן פרישה" />
+  <meta property="og:description" content="עושים סדר בפנסיה, בביטוחים ובמיסוי הפרישה — בגובה העיניים ובלי אותיות קטנות. לתיאום שיחה: 050-653-2172" />
+  <meta property="og:url" content="https://nirbirman.com/" />
+  <link rel="canonical" href="https://nirbirman.com/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
@@ -256,6 +263,31 @@
     }
     .wa-float:hover { transform: scale(1.08); }
 
+
+    /* Stats bar */
+    .stats-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .stat { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 12px 18px; text-align: center; min-width: 120px; flex: 1; }
+    .stat b { display: block; font-size: 1.35rem; color: var(--gold); line-height: 1.1; }
+    .stat span { font-size: 0.85rem; color: #cbd5e1; }
+
+    /* Mobile call bar */
+    .call-bar { display: none; }
+    @media (max-width: 767px) {
+      .call-bar {
+        display: flex; position: fixed; bottom: 0; right: 0; left: 0; z-index: 59;
+        background: var(--navy); padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+        gap: 10px;
+      }
+      .call-bar a {
+        flex: 1; text-align: center; padding: 13px; border-radius: 12px;
+        font-weight: 800; font-size: 1rem; text-decoration: none;
+      }
+      .call-bar .call-now { background: var(--gold); color: var(--navy); }
+      .call-bar .wa-now { background: #25d366; color: #ffffff; }
+      .wa-float { display: none; }
+      footer { padding-bottom: 110px; }
+    }
+
     /* Footer */
     footer { background: #071327; color: #94a3b8; padding: 36px 0 96px; font-size: 0.85rem; }
     .footer-inner { display: grid; gap: 16px; text-align: center; }
@@ -334,6 +366,12 @@
             <div><span class="tick" aria-hidden="true">✓</span> תכנון פרישה וטופס 161</div>
             <div><span class="tick" aria-hidden="true">✓</span> ליווי אישי לשכירים ועצמאים</div>
           </div>
+          <div class="stats-bar">
+            <div class="stat"><b>8,500+</b><span>עוקבים בטיקטוק</span></div>
+            <div class="stat"><b>161</b><span>מומחיות בטופס ומיסוי פרישה</span></div>
+            <div class="stat"><b>✓</b><span>רישיון משרד האוצר</span></div>
+          </div>
+
         </div>
 
         <aside class="hero-card">
@@ -670,6 +708,10 @@
   </main>
 
   <!-- כפתור וואטסאפ צף -->
+  <div class="call-bar">
+    <a class="call-now" href="tel:+972506532172">התקשרו עכשיו</a>
+    <a class="wa-now" href="https://wa.me/972506532172" target="_blank" rel="noopener noreferrer">וואטסאפ</a>
+  </div>
   <a class="wa-float" href="https://wa.me/972506532172?text=%D7%94%D7%99%D7%99%20%D7%A0%D7%99%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%99%D7%97%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA" target="_blank" rel="noopener noreferrer" aria-label="שליחת הודעת וואטסאפ לניר בירמן">
     <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12.03 2a9.94 9.94 0 0 0-8.6 14.9L2 22l5.24-1.37A9.95 9.95 0 1 0 12.03 2Zm5.8 14.11c-.25.7-1.45 1.33-2 1.42-.52.08-1.18.12-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.3-5-4.35-5.15-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.1.94 2.25.08.15.13.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.3.31-.13.6.17.3.78 1.29 1.68 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.66-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.22.58.35.07.12.07.72-.18 1.42Z"/>
