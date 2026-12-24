@@ -728,6 +728,12 @@
   </footer>
 
   <script>
+    // Always start at the top of the page on load
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (!location.hash) window.scrollTo(0, 0);
+    window.addEventListener('load', function () {
+      if (!location.hash) window.scrollTo(0, 0);
+    });
     document.getElementById('year').textContent = new Date().getFullYear();
 
     // צ'ק-אפ אינטראקטיבי
