@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" href="data:," />
+  <title>ניר בירמן | סוכן ביטוח מורשה ומתכנן פרישה</title>
+  <meta name="description" content="ניר בירמן - סוכן ביטוח ומתכנן פרישה. עושים סדר בפנסיה, בביטוחים ובמיסוי הפרישה, בגובה העיניים ובלי אותיות קטנות." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #0b1d3a;
+      --navy-light: #152e56;
+      --gold: #d4a13e;
+      --gold-hover: #bc8a2a;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #0f766e;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(11, 29, 58, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    }
+
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 16px; padding-top: 8px; padding-bottom: 8px; }
+    .brand { display: flex; flex-direction: column; line-height: 1.15; padding: 6px 0; }
+    .brand-name { font-size: 1.25rem; font-weight: 800; color: var(--navy); }
+    .brand-sub { font-size: 0.78rem; font-weight: 500; color: var(--muted); }
+    .nav-links { display: none; gap: 8px; font-weight: 500; color: var(--muted); }
+    .nav-links a { padding: 10px 12px; border-radius: 10px; }
+    .nav-links a:hover { color: var(--navy); background: #eef2f7; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; min-height: 48px; border-radius: 999px;
+      font-family: inherit; font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; border: none;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--gold); color: var(--navy); box-shadow: 0 6px 20px rgba(212, 161, 62, 0.35); }
+    .btn-primary:hover { background: var(--gold-hover); }
+    .btn-outline { background: transparent; color: #ffffff; border: 1.5px solid rgba(255, 255, 255, 0.35); }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.1); border-color: #ffffff; }
+    .btn-dark { background: var(--navy); color: #ffffff; }
+    .btn-dark:hover { background: var(--navy-light); }
+    .btn-header { padding: 10px 20px; min-height: 44px; white-space: nowrap; }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top left, #1c3a6e 0%, var(--navy) 65%);
+      color: #ffffff; padding: 64px 0 76px; position: relative; overflow: hidden;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(212, 161, 62, 0.16); border: 1px solid rgba(212, 161, 62, 0.45);
+      color: #f6d58e; padding: 6px 14px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 900; line-height: 1.15; margin-bottom: 18px; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { font-size: 1.12rem; color: #cbd5e1; max-width: 580px; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 32px; }
+    .hero-points { display: flex; flex-wrap: wrap; gap: 12px 20px; font-size: 0.92rem; color: #e2e8f0; }
+    .hero-points div { display: flex; align-items: center; gap: 8px; }
+    .hero-points .tick { color: var(--gold); font-weight: 800; }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px; padding: 28px; backdrop-filter: blur(8px); text-align: center;
+    }
+    .avatar-frame {
+      width: 156px; height: 156px; border-radius: 50%; margin: 0 auto 18px;
+      border: 4px solid rgba(212, 161, 62, 0.75);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      overflow: hidden; background: #102549;
+    }
+    .avatar-frame svg { width: 100%; height: 100%; display: block; }
+    .hero-card h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 4px; }
+    .hero-card .role { color: var(--gold); font-weight: 600; font-size: 0.95rem; margin-bottom: 16px; }
+    .hero-card .quote {
+      font-size: 0.95rem; color: #cbd5e1; background: rgba(11, 29, 58, 0.55);
+      padding: 14px; border-radius: 14px; border-right: 3px solid var(--gold); text-align: right;
+    }
+
+    /* Sections */
+    section { padding: 72px 0; scroll-margin-top: 84px; }
+    .section-header { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+    .section-tag { display: inline-block; color: var(--gold-hover); font-weight: 700; font-size: 0.9rem; margin-bottom: 8px; letter-spacing: 0.3px; }
+    .section-header h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); font-weight: 800; color: var(--navy); margin-bottom: 12px; line-height: 1.25; }
+    .section-header p { color: var(--muted); font-size: 1.05rem; }
+
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px; box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .icon-box {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: rgba(212, 161, 62, 0.14); color: var(--navy);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+    }
+    .card h3 { font-size: 1.22rem; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.97rem; }
+    .card ul { list-style: none; margin-top: 14px; display: grid; gap: 8px; font-size: 0.92rem; color: var(--text); }
+    .card ul li { display: flex; align-items: flex-start; gap: 8px; }
+    .card ul li::before { content: "•"; color: var(--gold-hover); font-weight: 800; }
+
+    /* Interactive Checkup */
+    .checkup-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .checkup-box { max-width: 820px; margin: 0 auto; background: var(--bg); border: 1px solid var(--border); border-radius: 22px; padding: 32px; }
+    .check-list { display: grid; gap: 12px; }
+    .check-item {
+      display: flex; align-items: center; gap: 14px; background: var(--surface);
+      padding: 14px 18px; min-height: 56px; border-radius: 12px;
+      border: 1.5px solid var(--border); cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .check-item:has(input:checked) { border-color: var(--navy); background: #f0f5ff; }
+    .check-item input { width: 22px; height: 22px; accent-color: var(--navy); cursor: pointer; flex-shrink: 0; }
+    .check-result {
+      display: none; background: var(--navy); color: #ffffff;
+      padding: 20px 24px; border-radius: 14px; margin-top: 16px;
+      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    .check-result.visible { display: flex; }
+    .check-result p { font-size: 0.92rem; color: #cbd5e1; margin-top: 4px; }
+
+    /* TikTok Showcase */
+    .tiktok-banner {
+      background: linear-gradient(120deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff; border-radius: 24px; padding: 40px 28px;
+      display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center;
+      box-shadow: var(--shadow);
+    }
+    .tiktok-banner h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 14px; line-height: 1.3; }
+    .tiktok-banner .lead { color: #cbd5e1; margin-bottom: 24px; }
+    .tiktok-topics { display: grid; gap: 12px; }
+    .topic-pill {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 14px 18px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 500;
+    }
+    .topic-pill span { color: var(--gold); font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
+
+    /* Process */
+    .steps { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    .step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--navy); color: var(--gold); font-weight: 800; font-size: 1.15rem; margin-bottom: 14px;
+    }
+    .step h3 { font-size: 1.15rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+    .step p { color: var(--muted); }
+
+    /* FAQ */
+    .faq-section { background: var(--surface); border-top: 1px solid var(--border); }
+    .faq-list { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .faq-q {
+      width: 100%; background: transparent; border: none; padding: 20px 22px; min-height: 56px;
+      text-align: right; font-family: inherit; font-size: 1.05rem; font-weight: 700; color: var(--navy);
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 12px;
+    }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.28s ease; padding: 0 22px; color: var(--muted); font-size: 0.96rem; }
+    .faq-item.open .faq-a { max-height: 320px; padding-bottom: 20px; }
+    .faq-icon { transition: transform 0.25s ease; font-size: 1.3rem; line-height: 1; flex-shrink: 0; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    /* Contact */
+    .contact-section { background: var(--navy); color: #ffffff; }
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: start; }
+    .contact-info h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 14px; line-height: 1.3; }
+    .contact-info p { color: #cbd5e1; margin-bottom: 24px; font-size: 1.05rem; }
+    .contact-methods { display: grid; gap: 14px; justify-items: start; }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 12px; color: #ffffff; font-weight: 600;
+      background: rgba(255, 255, 255, 0.08); padding: 14px 18px; min-height: 52px;
+      border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.14); max-width: 100%;
+    }
+    .contact-link:hover { border-color: var(--gold); }
+    .contact-link svg { flex-shrink: 0; }
+
+    .form-card { background: var(--surface); color: var(--text); padding: 32px; border-radius: 22px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25); }
+    .form-card h3 { font-size: 1.35rem; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .form-card .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: var(--navy); }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 12px 14px; min-height: 48px;
+      border: 1.5px solid var(--border); border-radius: 10px;
+      font-family: inherit; font-size: 1rem; background: #ffffff; color: var(--text);
+      transition: border-color 0.2s ease;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--navy); }
+    .form-submit { width: 100%; padding: 14px; }
+    .form-note { font-size: 0.85rem; color: var(--muted); text-align: center; margin-top: 12px; }
+    .form-success { display: none; text-align: center; padding: 24px 12px; }
+    .form-success.visible { display: block; }
+    .success-icon {
+      width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%;
+      background: rgba(15, 118, 110, 0.12); color: var(--success);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .form-success h3 { color: var(--success); margin-bottom: 8px; }
+    .form-success p { color: var(--muted); margin-bottom: 18px; }
+    .form-success .edit-link {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px;
+      background: none; border: none; font-family: inherit; font-size: 0.95rem;
+      font-weight: 600; color: var(--navy); cursor: pointer; text-decoration: underline;
+    }
+
+    /* Floating WhatsApp Button */
+    .wa-float {
+      position: fixed;
+      bottom: calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      left: 22px; z-index: 60;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #25d366; color: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42);
+      transition: transform 0.2s ease;
+    }
+    .wa-float:hover { transform: scale(1.08); }
+
+    /* Footer */
+    footer { background: #071327; color: #94a3b8; padding: 36px 0 96px; font-size: 0.85rem; }
+    .footer-inner { display: grid; gap: 16px; text-align: center; }
+    .disclaimer { max-width: 820px; margin: 0 auto; line-height: 1.55; color: #64748b; }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      .hero-grid { grid-template-columns: 1.25fr 0.85fr; }
+      .grid-3, .steps { grid-template-columns: repeat(3, 1fr); }
+      .tiktok-banner { grid-template-columns: 1fr 1fr; padding: 48px; }
+      .contact-grid { grid-template-columns: 1fr 1.05fr; }
+      footer { padding-bottom: 56px; }
+    }
+    @media (max-width: 767px) {
+      section { padding: 52px 0; }
+      .hero { padding: 44px 0 56px; }
+      .checkup-box, .form-card { padding: 22px; }
+      .hero-actions .btn { flex: 1 1 100%; }
+      .check-result .btn { width: 100%; }
+      .contact-link { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card, .btn, .wa-float, .faq-a, .faq-icon { transition: none; }
+      .card:hover, .wa-float:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-name">ניר בירמן</span>
+        <span class="brand-sub">סוכן ביטוח מורשה ומתכנן פרישה</span>
+      </a>
+
+      <nav class="nav-links" aria-label="תפריט ראשי">
+        <a href="#services">תחומי התמחות</a>
+        <a href="#checkup">בדיקת מוכנות</a>
+        <a href="#tiktok">טיקטוק</a>
+        <a href="#faq">שאלות נפוצות</a>
+      </nav>
+
+      <a href="#contact" class="btn btn-primary btn-header">לתיאום שיחה</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">ביטוח • פנסיה • תכנון פרישה ומיסוי</div>
+          <h1>
+            להפסיק לנחש מה יקרה עם הכסף שלך.<br />
+            <span>להתחיל לתכנן חכם.</span>
+          </h1>
+          <p>
+            רוב האנשים משלמים יותר מדי מס, מחזיקים בביטוחים כפולים או מגיעים לפרישה בלי לנצל את ההטבות שמגיעות להם בחוק. אני כאן כדי לעשות לכם סדר בתיק – בשפה פשוטה, בלי אותיות קטנות ובגובה העיניים.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">בדיקת תיק ותכנון פרישה</a>
+            <a href="https://www.tiktok.com/@nirbirman" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+              עמוד הטיקטוק שלי
+            </a>
+          </div>
+
+          <div class="hero-points">
+            <div><span class="tick" aria-hidden="true">✓</span> סוכן ביטוח בעל רישיון</div>
+            <div><span class="tick" aria-hidden="true">✓</span> תכנון פרישה וטופס 161</div>
+            <div><span class="tick" aria-hidden="true">✓</span> ליווי אישי לשכירים ועצמאים</div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="avatar-frame">
+            <!-- אווטאר וקטורי מותאם לניר בירמן -->
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="אווטאר מאויר של ניר בירמן">
+              <defs>
+                <radialGradient id="bgGrad" cx="50%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#22457e" />
+                  <stop offset="100%" stop-color="#0b1d3a" />
+                </radialGradient>
+              </defs>
+              <circle cx="100" cy="100" r="100" fill="url(#bgGrad)" />
+              <circle cx="100" cy="100" r="95" fill="none" stroke="#d4a13e" stroke-opacity="0.22" stroke-width="1.5" />
+              <path d="M 28 205 C 30 162, 60 147, 100 147 C 140 147, 170 162, 172 205 Z" fill="#162d55" />
+              <path d="M 76 148 Q 100 164 124 148 L 114 205 L 86 205 Z" fill="#f8fafc" />
+              <path d="M 76 148 L 62 164 L 86 205 L 87 177 Z" fill="#1e3c70" />
+              <path d="M 124 148 L 138 164 L 114 205 L 113 177 Z" fill="#1e3c70" />
+              <rect x="119" y="170" width="6" height="10" rx="2.5" fill="#0f172a" />
+              <circle cx="122" cy="173" r="1.6" fill="#d4a13e" />
+              <rect x="85" y="120" width="30" height="34" rx="12" fill="#dfae89" />
+              <ellipse cx="100" cy="129" rx="15" ry="7" fill="#c78f69" opacity="0.55" />
+              <ellipse cx="62" cy="94" rx="6" ry="11" fill="#dfae89" />
+              <ellipse cx="138" cy="94" rx="6" ry="11" fill="#dfae89" />
+              <path d="M 64 82 C 64 50, 136 50, 136 82 C 136 112, 122 132, 100 132 C 78 132, 64 112, 64 82 Z" fill="#eec4a3" />
+              <path d="M 65 96 C 66 116, 80 132, 100 132 C 120 132, 134 116, 135 96 C 132 106, 122 114, 114 114 C 108 114, 105 110, 100 110 C 95 110, 92 114, 86 114 C 78 114, 68 106, 65 96 Z" fill="#2c2423" opacity="0.18" />
+              <path d="M 62 88 C 59 62, 70 40, 100 38 C 130 40, 141 62, 138 88 C 136 73, 130 65, 119 61 C 107 57, 86 58, 74 65 C 66 69, 64 77, 62 88 Z" fill="#241f20" />
+              <path d="M 76 50 C 91 34, 121 37, 131 55 C 118 47, 92 47, 76 50 Z" fill="#322b2d" />
+              <path d="M 74 80 Q 83 75 91 79" stroke="#241f20" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              <path d="M 109 79 Q 117 75 126 80" stroke="#241f20" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              <circle cx="83" cy="89" r="4.2" fill="#1e293b" />
+              <circle cx="84.5" cy="87.5" r="1.4" fill="#ffffff" />
+              <circle cx="117" cy="89" r="4.2" fill="#1e293b" />
+              <circle cx="118.5" cy="87.5" r="1.4" fill="#ffffff" />
+              <path d="M 100 88 L 97 101 Q 100 104 104 101" stroke="#c78f69" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              <path d="M 88 112 Q 100 120 112 112 Z" fill="#ffffff" />
+              <path d="M 88 112 Q 100 121 112 112" stroke="#9a5c46" stroke-width="2.4" stroke-linecap="round" fill="none" />
+            </svg>
+          </div>
+          <h2>ניר בירמן</h2>
+          <div class="role">סוכן ביטוח ומתכנן פרישה</div>
+          <div class="quote">
+            "המטרה שלי היא שתדעו בדיוק על מה אתם משלמים היום, כמה מס אפשר לחסוך חוקית, ואיך תיראה הקצבה שלכם בפרישה."
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">תחומי התמחות</span>
+          <h2>מעטפת פיננסית וביטוחית מלאה במקום אחד</h2>
+          <p>בדיקה מעמיקה של התיק הקיים, סגירת פערים וחיסכון בעלויות מיותרות ובתשלומי מס.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-box">
+              <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+            </div>
+            <h3>תכנון פרישה ומיסוי</h3>
+            <p>היערכות מקצועית לקראת יציאה לגמלאות או עזיבת מקום עבודה, כדי שלא תשאירו כסף על הרצפה.</p>
+            <ul>
+              <li>טיפול בטפסי 161 וקיבוע זכויות (161ד)</li>
+              <li>מיקסום פטורים ממס על קצבה ופיצויים</li>
+              <li>תכנון מעבר נכון בין צבירה לקצבה חודשית</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">
+              <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
+              </svg>
+            </div>
+            <h3>פנסיה וחיסכון ארוך טווח</h3>
+            <p>עושים סדר בקרנות הפנסיה, ההשתלמות וקופות הגמל כדי שהכסף יעבוד בשבילכם ולא בדמי ניהול.</p>
+            <ul>
+              <li>בדיקת תקינות הפקדות מעסיק ותלוש השכר</li>
+              <li>התאמת מסלולי השקעה לגיל ולרמת הסיכון</li>
+              <li>איתור כספים אבודים ואיחוד קופות לא פעילות</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">
+              <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3>ניהול סיכונים וביטוחים</h3>
+            <p>מגנים על המשפחה ועל כושר ההשתכרות בצורה חכמה – בלי לשלם על ביטוחים כפולים ומיותרים.</p>
+            <ul>
+              <li>ביטוחי בריאות פרטיים ומחלות קשות</li>
+              <li>ביטוח חיים, משכנתא ואובדן כושר עבודה</li>
+              <li>סדר במוטבים, שאירים והגנה למשפחה</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Quick Check -->
+    <section id="checkup" class="checkup-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">צ׳ק-אפ מהיר ב-30 שניות</span>
+          <h2>האם התיק שלך דורש בדיקה?</h2>
+          <p>סמן את הסעיפים הרלוונטיים אליך וקבל אבחנה ראשונית במקום.</p>
+        </div>
+
+        <div class="checkup-box">
+          <div class="check-list">
+            <label class="check-item">
+              <input type="checkbox" class="check-trigger" value="עזיבת עבודה / טופס 161" />
+              <span>עזבתי מקום עבודה בשנים האחרונות (או מתכנן לפרוש בקרוב) ולא בדקתי את משמעויות המס של הפיצויים וטופס 161.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="check-trigger" value="דמי ניהול ומסלולי השקעה" />
+              <span>לא בדקתי בשנה האחרונה כמה דמי ניהול יורדים לי מהפנסיה ומהקרן השתלמות, ובאיזה מסלול השקעה הכסף נמצא.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="check-trigger" value="בדיקת כפל ביטוחים" />
+              <span>יורדים לי כמה חיובי ביטוח בחודש ואני לא בטוח שאין לי כפל ביטוחים או חוסר בכיסוי חשוב.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="check-trigger" value="בדיקת מוטבים והפקדות" />
+              <span>לא וידאתי שההפקדות מהתלוש נכנסות בזמן ושסעיף המוטבים תואם לרצון שלי.</span>
+            </label>
+          </div>
+
+          <div id="checkResult" class="check-result" aria-live="polite">
+            <div>
+              <strong>זיהינו נקודות שיכולות להיות שוות לך אלפי שקלים</strong>
+              <p id="checkDesc"></p>
+            </div>
+            <a href="#contact" id="applyCheckBtn" class="btn btn-primary">בדוק לי את התיק</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TikTok Section -->
+    <section id="tiktok">
+      <div class="container">
+        <div class="tiktok-banner">
+          <div>
+            <span class="section-tag" style="color: var(--gold);">מכירים מהטיקטוק?</span>
+            <h2>הסרטונים של <span dir="ltr">@nirbirman</span> הם רק ההתחלה</h2>
+            <p class="lead">
+              בטיקטוק אני מפרק כל נושא מסובך בפנסיה, בביטוח ובכסף לדקה אחת ברורה. בשיחת העבודה שלנו – אנחנו לוקחים את הנתונים האישיים שלכם והופכים אותם לתוכנית פעולה מדויקת.
+            </p>
+            <a href="https://www.tiktok.com/@nirbirman" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              לצפייה בסרטונים בטיקטוק
+            </a>
+          </div>
+
+          <div class="tiktok-topics">
+            <div class="topic-pill">
+              טופס 161: הטעות שעולה בעשרות אלפי שקלים
+              <span>פרישה ומס</span>
+            </div>
+            <div class="topic-pill">
+              מוטבים בפנסיה מול צוואה – מי קובע באמת?
+              <span>זכויות וניהול</span>
+            </div>
+            <div class="topic-pill">
+              למה לא כדאי להשאיר כסף ישן בלי בדיקה
+              <span>פנסיה וגמל</span>
+            </div>
+            <div class="topic-pill">
+              איך מזהים כפל ביטוחים בתוך 5 דקות
+              <span>ביטוחי בריאות</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section style="padding-top: 12px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">איך זה עובד?</span>
+          <h2>תהליך פשוט, מסודר ושקוף ב-3 שלבים</h2>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>שיחת היכרות קצרה</h3>
+            <p>מבינים איפה אתם נמצאים היום (שכירים, עצמאים או לקראת פרישה), מה המטרות שלכם ומה חשוב לכם לבדוק.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>מיפוי ואיסוף נתונים</h3>
+            <p>שולפים תמונת מצב מלאה מהמסלקה הפנסיונית ומהר הביטוח, בודקים עלויות, כיסויים, הפקדות וזכויות מס.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>תוכנית פעולה וליווי</h3>
+            <p>יושבים על הדוח בצורה פשוטה וברורה, מבצעים את השינויים שמשתלמים לכם וממשיכים ללוות לאורך הדרך.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">שאלות נפוצות</span>
+          <h2>כל מה שחשוב לדעת לפני שמתחילים</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>מתי הזמן הנכון לעשות תכנון פרישה?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              רבים חושבים שתכנון פרישה עושים רק ביום היציאה לפנסיה, אבל בפועל רצוי להתחיל כבר 3–5 שנים לפני הפרישה (ובמקרה של עזיבת עבודה – לפני מילוי טופס 161). כך יש זמן לתכנן מס, לפרוס פיצויים ולמקסם פטורים.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>יש לי יועץ בבנק או סוכן מהעבודה, למה צריך בדיקה חיצונית?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              ברוב המקרים הסוכן במקום העבודה מטפל בעיקר בהעברת ההפקדות החודשיות, ולא תמיד רואה את התמונה המשפחתית והמיסויית המלאה – כולל ביטוחים פרטיים, חסכונות קודמים וקיבוע זכויות.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>האם אפשר לבדוק תיק קיים בלי להחליף מיד חברות ביטוח?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              בוודאי. הבדיקה נועדה קודם כל לשקף לכם את המצב הקיים. לפעמים הפתרון הוא דווקא לשפר תנאים או לעדכן מסלול בתוך הגוף הקיים, ולשמר פוליסות ותיקות עם תנאים שאסור לאבד.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="section-tag" style="color: var(--gold);">בואו נעשה סדר בכסף שלך</span>
+          <h2>רוצה לבדוק את התיק הפנסיוני או לתכנן פרישה?</h2>
+          <p>
+            השאירו פרטים בטופס או שלחו הודעה ישירה בוואטסאפ, ונחזור אליכם לשיחת היכרות קצרה ללא התחייבות.
+          </p>
+
+          <div class="contact-methods">
+            <a href="https://wa.me/972506532172?text=%D7%94%D7%99%D7%99%20%D7%A0%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%AA%20%D7%AA%D7%99%D7%A7%20%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99%20%2F%20%D7%AA%D7%9B%D7%A0%D7%95%D7%9F%20%D7%A4%D7%A8%D7%99%D7%A9%D7%94" target="_blank" rel="noopener noreferrer" class="contact-link">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2a9.94 9.94 0 0 0-8.6 14.9L2 22l5.24-1.37A9.95 9.95 0 1 0 12.03 2Zm5.8 14.11c-.25.7-1.45 1.33-2 1.42-.52.08-1.18.12-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.3-5-4.35-5.15-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.1.94 2.25.08.15.13.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.3.31-.13.6.17.3.78 1.29 1.68 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.66-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.22.58.35.07.12.07.72-.18 1.42Z"/></svg>
+              <span>שליחת הודעה ישירה בוואטסאפ</span>
+            </a>
+            <a href="tel:+972506532172" class="contact-link">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span dir="ltr">050-653-2172</span>
+            </a>
+            <a href="https://www.tiktok.com/@nirbirman" target="_blank" rel="noopener noreferrer" class="contact-link">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              <span dir="ltr">@nirbirman (TikTok)</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="leadForm">
+            <h3>תיאום שיחת בדיקה</h3>
+            <p class="sub">מלאו פרטים ונחזור אליכם בהקדם.</p>
+
+            <div class="form-group">
+              <label for="fullName">שם מלא *</label>
+              <input type="text" id="fullName" name="fullName" placeholder="לדוגמה: ישראל ישראלי" autocomplete="name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">טלפון לחזרה *</label>
+              <input type="tel" id="phone" name="phone" placeholder="05X-XXXXXXX" autocomplete="tel" inputmode="tel" required />
+            </div>
+
+            <div class="form-group">
+              <label for="topic">במה אוכל לעזור?</label>
+              <select id="topic" name="topic">
+                <option value="בדיקת תיק ביטוח ופנסיה">בדיקת תיק ביטוח ופנסיה</option>
+                <option value="תכנון פרישה וטופס 161">תכנון פרישה וטופס 161</option>
+                <option value="ביטוחים וניהול סיכונים">ביטוחים וניהול סיכונים</option>
+                <option value="ליווי עצמאי / עסקי">ליווי עצמאי / פנסיה לעצמאים</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="notes">הערה (אופציונלי)</label>
+              <textarea id="notes" name="notes" rows="2" placeholder="אפשר לכתוב בקצרה מה מעניין אותך לבדוק..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-dark form-submit">
+              שליחת פרטים ותיאום שיחה
+            </button>
+            <p class="form-note">השליחה מתבצעת בוואטסאפ ישירות לניר.</p>
+          </form>
+
+          <div id="formSuccess" class="form-success" aria-live="polite">
+            <div class="success-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <h3>הפרטים מוכנים לשליחה!</h3>
+            <p>
+              לחצו על הכפתור כדי לשלוח את הפרטים ישירות לניר בוואטסאפ, והוא יחזור אליכם בהקדם לתיאום שיחה.
+            </p>
+            <a id="waRedirectBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              שליחה מהירה בוואטסאפ
+            </a>
+            <div>
+              <button type="button" id="editFormBtn" class="edit-link">חזרה לעריכת הפרטים</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- כפתור וואטסאפ צף -->
+  <a class="wa-float" href="https://wa.me/972506532172?text=%D7%94%D7%99%D7%99%20%D7%A0%D7%99%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%99%D7%97%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA" target="_blank" rel="noopener noreferrer" aria-label="שליחת הודעת וואטסאפ לניר בירמן">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.03 2a9.94 9.94 0 0 0-8.6 14.9L2 22l5.24-1.37A9.95 9.95 0 1 0 12.03 2Zm5.8 14.11c-.25.7-1.45 1.33-2 1.42-.52.08-1.18.12-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.3-5-4.35-5.15-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.1.94 2.25.08.15.13.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.3.31-.13.6.17.3.78 1.29 1.68 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.66-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.22.58.35.07.12.07.72-.18 1.42Z"/>
+    </svg>
+  </a>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>ניר בירמן</strong> — סוכן ביטוח מורשה ומתכנן פרישה</div>
+      <p class="disclaimer">
+        הבהרה משפטית: האמור בדף זה הינו מידע כללי בלבד ואינו מהווה ייעוץ/שיווק פנסיוני, ביטוחי, השקעות או ייעוץ מס אישי, ואינו תחליף לייעוץ מקצועי המתחשב בנתונים ובצרכים הייחודיים של כל אדם.
+      </p>
+      <div>© <span id="year"></span> ניר בירמן. כל הזכויות שמורות.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // צ'ק-אפ אינטראקטיבי
+    var triggers = document.querySelectorAll('.check-trigger');
+    var checkResult = document.getElementById('checkResult');
+    var checkDesc = document.getElementById('checkDesc');
+    var notesField = document.getElementById('notes');
+    var notesFromCheckup = '';
+
+    function updateCheckup() {
+      var selected = Array.prototype.filter.call(triggers, function (item) { return item.checked; })
+        .map(function (item) { return item.value; });
+
+      if (selected.length > 0) {
+        checkResult.classList.add('visible');
+        checkDesc.textContent = 'סימנת ' + selected.length + ' נושאים לבדיקה: ' + selected.join(', ') + '.';
+        var generated = 'אשמח לבדוק: ' + selected.join(', ');
+        // ממלאים את ההערה רק אם היא ריקה או שהיא נוצרה מהצ'ק-אפ, כדי לא לדרוס טקסט שהמשתמש כתב
+        if (notesField.value === '' || notesField.value === notesFromCheckup) {
+          notesField.value = generated;
+        }
+        notesFromCheckup = generated;
+      } else {
+        checkResult.classList.remove('visible');
+        if (notesField.value === notesFromCheckup) {
+          notesField.value = '';
+        }
+        notesFromCheckup = '';
+      }
+    }
+    Array.prototype.forEach.call(triggers, function (cb) {
+      cb.addEventListener('change', updateCheckup);
+    });
+
+    // אקורדיון שאלות נפוצות
+    document.querySelectorAll('.faq-q').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var item = btn.parentElement;
+        var isOpen = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    });
+
+    // טיפול בשליחת הטופס + הפניה לוואטסאפ
+    var leadForm = document.getElementById('leadForm');
+    var formSuccess = document.getElementById('formSuccess');
+    var waRedirectBtn = document.getElementById('waRedirectBtn');
+    var editFormBtn = document.getElementById('editFormBtn');
+    var NIR_WHATSAPP = '972506532172';
+
+    leadForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var name = document.getElementById('fullName').value.trim();
+      var phone = document.getElementById('phone').value.trim();
+      var topic = document.getElementById('topic').value;
+      var notes = document.getElementById('notes').value.trim();
+
+      var lines = [
+        'היי ניר, השארתי פרטים באתר:',
+        'שם: ' + name,
+        'טלפון: ' + phone,
+        'נושא: ' + topic
+      ];
+      if (notes) lines.push('הערות: ' + notes);
+
+      waRedirectBtn.href = 'https://wa.me/' + NIR_WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n'));
+
+      leadForm.style.display = 'none';
+      formSuccess.classList.add('visible');
+    });
+
+    editFormBtn.addEventListener('click', function () {
+      formSuccess.classList.remove('visible');
+      leadForm.style.display = '';
+    });
+  </script>
+</body>
+</html>
