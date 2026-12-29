@@ -112,7 +112,7 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
       overflow: hidden; background: #102549;
     }
-    .avatar-frame svg { width: 100%; height: 100%; display: block; }
+    .avatar-frame svg, .avatar-frame img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 20%; }
     .hero-card h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 4px; }
     .hero-card .role { color: var(--gold); font-weight: 600; font-size: 0.95rem; margin-bottom: 16px; }
     .hero-card .quote {
@@ -375,40 +375,7 @@
 
         <aside class="hero-card">
           <div class="avatar-frame">
-            <!-- אווטאר וקטורי מותאם לניר בירמן -->
-            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="אווטאר מאויר של ניר בירמן">
-              <defs>
-                <radialGradient id="bgGrad" cx="50%" cy="35%" r="70%">
-                  <stop offset="0%" stop-color="#22457e" />
-                  <stop offset="100%" stop-color="#0b1d3a" />
-                </radialGradient>
-              </defs>
-              <circle cx="100" cy="100" r="100" fill="url(#bgGrad)" />
-              <circle cx="100" cy="100" r="95" fill="none" stroke="#d4a13e" stroke-opacity="0.22" stroke-width="1.5" />
-              <path d="M 28 205 C 30 162, 60 147, 100 147 C 140 147, 170 162, 172 205 Z" fill="#162d55" />
-              <path d="M 76 148 Q 100 164 124 148 L 114 205 L 86 205 Z" fill="#f8fafc" />
-              <path d="M 76 148 L 62 164 L 86 205 L 87 177 Z" fill="#1e3c70" />
-              <path d="M 124 148 L 138 164 L 114 205 L 113 177 Z" fill="#1e3c70" />
-              <rect x="119" y="170" width="6" height="10" rx="2.5" fill="#0f172a" />
-              <circle cx="122" cy="173" r="1.6" fill="#d4a13e" />
-              <rect x="85" y="120" width="30" height="34" rx="12" fill="#dfae89" />
-              <ellipse cx="100" cy="129" rx="15" ry="7" fill="#c78f69" opacity="0.55" />
-              <ellipse cx="62" cy="94" rx="6" ry="11" fill="#dfae89" />
-              <ellipse cx="138" cy="94" rx="6" ry="11" fill="#dfae89" />
-              <path d="M 64 82 C 64 50, 136 50, 136 82 C 136 112, 122 132, 100 132 C 78 132, 64 112, 64 82 Z" fill="#eec4a3" />
-              <path d="M 65 96 C 66 116, 80 132, 100 132 C 120 132, 134 116, 135 96 C 132 106, 122 114, 114 114 C 108 114, 105 110, 100 110 C 95 110, 92 114, 86 114 C 78 114, 68 106, 65 96 Z" fill="#2c2423" opacity="0.18" />
-              <path d="M 62 88 C 59 62, 70 40, 100 38 C 130 40, 141 62, 138 88 C 136 73, 130 65, 119 61 C 107 57, 86 58, 74 65 C 66 69, 64 77, 62 88 Z" fill="#241f20" />
-              <path d="M 76 50 C 91 34, 121 37, 131 55 C 118 47, 92 47, 76 50 Z" fill="#322b2d" />
-              <path d="M 74 80 Q 83 75 91 79" stroke="#241f20" stroke-width="3.2" stroke-linecap="round" fill="none" />
-              <path d="M 109 79 Q 117 75 126 80" stroke="#241f20" stroke-width="3.2" stroke-linecap="round" fill="none" />
-              <circle cx="83" cy="89" r="4.2" fill="#1e293b" />
-              <circle cx="84.5" cy="87.5" r="1.4" fill="#ffffff" />
-              <circle cx="117" cy="89" r="4.2" fill="#1e293b" />
-              <circle cx="118.5" cy="87.5" r="1.4" fill="#ffffff" />
-              <path d="M 100 88 L 97 101 Q 100 104 104 101" stroke="#c78f69" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-              <path d="M 88 112 Q 100 120 112 112 Z" fill="#ffffff" />
-              <path d="M 88 112 Q 100 121 112 112" stroke="#9a5c46" stroke-width="2.4" stroke-linecap="round" fill="none" />
-            </svg>
+            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/7QCEUGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAGgcAigAYkZCTUQwYTAwMGFhZTAxMDAwMDkyMDMwMDAwNDEwNTAwMDBhNTA1MDAwMGVmMDUwMDAwNmUwNzAwMDAxNzBhMDAwMDcwMGEwMDAwZmQwYTAwMDA2OTBiMDAwMDA4MGYwMDAwAP/bAIQABQYGCwgLCwsLCw0LCwsNDg4NDQ4ODw0ODg4NDxAQEBEREBAQEA8TEhMPEBETFBQTERMWFhYTFhUVFhkWGRYWEgEFBQUKBwoICQkICwgKCAsKCgkJCgoMCQoJCgkMDQsKCwsKCw0MCwsICwsMDAwNDQwMDQoLCg0MDQ0MExQTExOc/8IAEQgAlgCWAwEiAAIRAQMRAf/EAHkAAAEEAwEAAAAAAAAAAAAAAAABAgMHBAYIBRAAAQIEAwQHBgQHAAAAAAAAAQACAxARIAUSIQQxNHIiMEFRYZHBExRScaGxIzKB0RUzQmJjsvARAAEDAgUEAgMBAAAAAAAAAAEAESEQMSBBUWFxgZGh8LHBMNHh8f/aAAwDAQACAAMAAAAB1rofnTouSMAY5UADzVoJzd58jTs9TfdxoL0g6MXEymKoApreya2HO1k1rZU8OrdF86dFxvBRj0ACtNb9n3CTz8z1ciDL8Gvbe1l8edvlWWnLhqAga3smthztZNd2JNFq3RvOvREb3DRrwAK3WCZuRDsGse9Dk+VIz0HR+Na1Y2bLiqArTXNj1sTnmxq1sqaHWeh+deiWPUQa9VRQ0xu16JFlSRYGWkvuJ4uc09rY4ZpsQAVhreya2JzrZVa2VPDq3RHO/RDHioNcqoqKV7jYLZM8imizs2TzkGWU+nbenwJAEU1vZNbDnWyq1sqeDVuiOeLPY7ePNqPUFLT0bX2Knq2DW9xQ5Hm5b8jHzExM7DR1fS5ek53l3rt/LvoInS2uaF7jXU3Ylb2RJHXMsT3CtBFRACXornK/Wuw19+HFzvL9H0cZ0dP6dsmu5WG18b1JERFTHsqtbKaVvJFKAIoqCoC9B8+Xgi7iNyIn4zZsBxz7572SxoqKI6N8YsdlVrZSJW0sUoMfBMKK1RFtmpt8RbiyMeeOSPVdorVyVa1zZI1VACJzRWWVWtlIlbSWKBWOTYoLXJYwpXXu7QIltT08RS21SHqj2162xBzK7LEArZbIBa1soBP/2gAIAQEAAQUCw3+fdF2hsMbRjNV/FYgULGCoW2tddifDrDeIt2iN7Fu1RjGc1iMNObRbJtHsnQ35hZifDrDeItxuJRbPsOZDD2L3BiibE0iNsxasFiZodmJ8OsN4i3GP5sPcCqqq240ZgjulZifDrDeItxNueIYvs0zbKov0/iDaxaRm4PpEsxLh6rDeItiM/FfBzn3UMFOj7kE2FkUGDS3E+HWG8RbtMKkUKM+g95qA5EqAyrrMT4dYbxFsVmYFe2WcBe1qgmsDbcT4dYbxFz9HEFNzyg/mBrbifDrDeItxTEtIcP2bREWdF5conRZs21+6va4OE8T4dYbxEo21Q4Sj42FGxCNFWy6xR+b2dUyC2UTdtmjdjxJ+zqBi8KImuDpYnw62A5Y8XGIbVFxaM9F1ZwDSJHhUeEAiom7FxlfKFHfDUDGntW14hCjQKpu+1u/LnZlymiooULXFz+PYZN33CH7RjcyfBTIQanktdiJrHsMgjdsLs0JZaoBOCjuzPsMhIW4Q6sGcd2Vl4kLcDf0TPFH5YHU9tmCvpFM8ciaWG3ts2B+WMZ4s/NHsM//aAAgBAwABPwFsysqpS1s4TalZPBRIYpa2bW5SU1GuqdDygeMjJs4T608BRZiexOdonuzfpoJGTZwjqhRRBXcqyMgVWWzb/wBEUE41JKzLNa00KZGB36KJG7B1AkeoEj1IRt//2gAIAQIAAT8BdMC0SdN5oFmTX6oyEnTcagIruVa2Om8IBdqAkJOm8aSaVSQkdVlVFH3SKaNAsiykWuFU6HRMZ1BRQ6goodU23//aAAgBAQAGPwKFzehvNTuXQl0h2f8AVKAqK+G4XReWULm9DcXHVEnSdEK7q69n1QIti8soXN6G5je/VVdZ6oj4T9LYvLKFzehuh+DfVC147xW2Lyyhc3obofiKfVUA3Ld9VVUoaohO5fW2Lyyhc3obh4PPktVSQ3aLTcq/1E0+tsXllC5vQ3B3YZbqrRtZ17rYvLKFzehu+WstQ7yXb5LcfKktLYvLKFzehv01Wk9TQDU3ReWULm9Dd7KEauOhI+wQZ2t0Pz7VrLRab1/hijMB8Nd9P1VRqDZF5ZQub0M+k4D7r8NtfF37LV5p3DQKHzBRB/kd97YHK7/cqn5m9x9Fr0D47vNVBqJReWUMncD6FdGrz5BaHL8rGcw+6J+LWzxUNnww59Fxb8l0wHjyP7KIAaOy7jp1A+aHeqGeYo/Idcz6KjhXxWi8UD/TuP7qJ8+uZyie+Tz3uPXDwJFjj3A9fEb3EHzsf40Hn15HxN+1jGfM9fDP91PPSx39tB1H/9oACAEBAQE/IcaBjCCBvt8pkwtInUQTPcW3QOFyz5w2Xa/ymwkaAEOYnuQAiZTmHL30A+ZQOH0NwicdAwqGQh0HICS4H7ZpbNa9nTls0YywloTycbSC/TT+yhDTAi0fUYfe3H4KDAKzi6QPlQrBlZdwnGjsiQATkUUIIjUJRC5ctDkHH3h97cJsdBOI2d7kjt6CgFKAMc1sILOC33h9DcfgoGEDEgbf0hSBs27oZRHh9IwhhEHxz9rK8s4dABTBAjvhexuEUDEjmfJEgIL0gHYPE3LWdCJBn5MovAahk+SIISAkXL9ZQya5ldn0QxIPIcYXtbihYkGD2PIDd0Smge0ZnILMpRDyHveFAHDPSkggPOX7w+9uPwEAK40NiAjMpttBcR3sgNu3un2lFrvkpkDhCWwve3H4CLo3gQB2cF0BoTUOD0CLtN0YIEUgMAAIAOCCDmJGH3tx+Aho3T0bc1OZyU2O6Tv6HLINoICLrRY1TzFzCDvCGEZQTPBjQCQRoyADgBwRYjB724wkXHNL9glBOO2h2T3KcA+f4QTACi7ZF7uRBApumC0NUPq2QDazr6XLJMwM9b2PtkAYEzBcU9DcUGSM5JNgAh+A5A/aZ8J8AQOlj3LlGJyXJRUp46fGTI6OpmPwhTKggLgJKBybIYiwh5KdAoq5jc3iyYhrAf7uyddkBuMi2R6Gg4YHobcT5QF7GRPLAoFXLiFh9pzZ+N6PQIoNLCN6mghCMdiA5coyDNvcjEgjnIfypS+r9J2Gk3JTiDOwFRSyl4wDQJ4+zN8oI5iKIceUAgg2K39HnGuRwBT28Av9rOu7e7Coqc6XIosL38CG+sDdjXq/T0OAWNBegOFvydzB+HqdM6ol6QPk4ThZUFDbgCIK0dH9FZUomQB7P8nCdllT/9oADAMBAQIBAwEAABAD56nc48BKAXr7gDxYEeEcz4qr88BMIV7BKH+EEMBCbq7biAAICErt+LXu8MHT48N7JugECtoIwtgQ1gDua+/HyEMQANFAMIJNNID/2gAIAQMBAT8QtqWQ67LvTkE0Jg8GlvWojOiIsCcCzMhQiDwaW1OwOk8p7Szp5hYhPF88aM37TKw8Utq4d/BZGQIcpwsk+2AcApYeDSxA0ejkEXB97JgR3IXA3F6WHg0EAtvlXzV0aoDU7wEpw3QAg5RnhOAiGUDJrl/E89jXXCKOrkMQI0uQRxhCP4X/2gAIAQIBAT8Qvq5Uilw5pfgQFqjMruHKdXpqo2IMHK9QXCZXVg6qO6AhmmKXDkUuqxLNOyYLlFjaG1LhyKASshrPZMCscoFbFAIjlCOU6hMhVoyLZKzT+C1QwDUUsKyIZoEaBDPmpVxrrT//2gAIAQEBAT8QJ1gVep4nAB3IPZwx4LWzZS1Oz6kCEhwuHZDYcl5I8gGAOLE/s3UdkcQrlv5weyHAZBcYTbnrK9FBhLZAbw7hj2EzwOmFoBYA2CyUNpPJCha0c79EzSyfoLJiACxfVGps7MwGuHNIw0mewoYPIrNFBhim1u7wEaXEtNkWLaYAPWQMuPnpZMrJGcHUgANwHM9UeQXR2B8xKZDXHph8wDB5FrIYPMrDqKAJk1czU6vhMhvWfUjWXcRkawkWCbHjZYrBgF+etmooMIhTozOxlHRIqI+hZqywDd09iKZLgzbVfUAIMgd7gfI1TIt7Mx/qEMHmlNWQUQFOnq67vt2fpSLAEQIw9YbjbJAAAAjJtADMZCE48ADE560hiR8kqXAemdxKW2TfjdLWt1iUMHlVFO4ia9y0mG4MdwgC5TeJBzA4NSADvCG9aYHILNn2QTKABf6KBEuiAAbGPR/0w+RUcck1RAlzIfUFObuimIKZcQdzlDjHYCQgPhxLA7ZuicW2HumhRmSXJO5w+RWaSPhIYQbEMeqadBMQRFxnkdC4TkZkRHZz0CAHy+ylhQe4CYCHpzAgINiIOHyKzjkAbnwbTHawLN7NP0wZZGwwcJsRO1yU8TNYvdGAA3A+FPdEZLM4zi40hTo9XBCzyIakhZyLEHB5GmKIKAuvrne8E/oX+AR3Q4TIGA2zSF+pKCxH2ITn4DgyN7+E4ENjymLABl1jLrRL+QBSRlzkbsy/SRsnIjlcbRdiBtlgxuoJFA76kOOZLM4RJQ8HMjrXI4UJGewQDbvLokIkEkuTyUToGw90IiWBJKMpg+45o+ARlCuGCBm5RwEwXO35L7BVvd2RQgXKfEDzc6hFMxAB4PgcotohKLkKCSIOT6Ke6dFXNR46F8E7kAgzqcuqI4F2vsq0k6aIjwCdEFs2urfRcE/EvtQKCiXaqezhEj0vHt6HdpPZPvMkyTSXkG5jXhNinZZDqy18IC7mZcPShik40LoLBHdl2e3UaailgAUGKhf76HPAonQhGzIkICCCGwnqWcoXbgY8KZn7U8fCKCARRxSwhcInFQhBNj/DXhTBbhNHSj5n7d+0S8m5k8lGgIqXANSwiUxG5oFmgtlR4deVix0KJRV5N2Vv4IV8qlSNrS0imGa0eUTZBOuYGHAUW9vlE0NObb2H56BugUSyYLdATpeESj8vwnRoS1WN3XhLiKZFD+2Xuh06c0i3FAyp/9k=" alt="ניר בירמן" width="156" height="156" />
           </div>
           <h2>ניר בירמן</h2>
           <div class="role">סוכן פנסיוני ומתכנן פרישה</div>
