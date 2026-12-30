@@ -342,6 +342,17 @@
     .a11y-dialog button { margin-top:16px; padding:10px 22px; border:none; border-radius:10px; background:#0b1d3a; color:#fff; font:inherit; font-weight:700; cursor:pointer; }
     .footer-a11y { background:none; border:none; color:#cbd5e1; font:inherit; text-decoration:underline; cursor:pointer; padding:4px; }
     @media (max-width:767px) { .a11y-btn { bottom:92px; } .a11y-panel { bottom:156px; } }
+
+    /* Cookie consent */
+    .cookie-banner { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); z-index:95; width:min(560px, calc(100vw - 32px)); background:#0b1d3a; color:#e2e8f0; border-radius:16px; padding:18px 20px; box-shadow:0 16px 48px rgba(0,0,0,.35); display:none; }
+    .cookie-banner.show { display:block; }
+    .cookie-banner p { margin:0 0 14px; line-height:1.6; font-size:.95rem; }
+    .cookie-banner a { color:#fbbf24; text-decoration:underline; }
+    .cookie-actions { display:flex; gap:10px; flex-wrap:wrap; }
+    .cookie-actions button { flex:1; min-width:130px; padding:11px 16px; border-radius:10px; font:inherit; font-weight:700; cursor:pointer; border:1.5px solid #d4a13e; }
+    .cookie-accept { background:#d4a13e; color:#0b1d3a; }
+    .cookie-decline { background:transparent; color:#e2e8f0; border-color:#64748b !important; }
+    @media (max-width:767px) { .cookie-banner { bottom:84px; } }
   </style>
 </head>
 <body>
@@ -739,6 +750,26 @@
     <button type="button" id="a11yDialogClose">סגירה</button>
   </dialog>
 
+
+  <!-- Cookie consent + privacy -->
+  <div class="cookie-banner" id="cookieBanner" role="region" aria-label="אישור שימוש בקוקיס">
+    <p>האתר משתמש בקוקיס לצורך סטטיסטיקות מבקרים (Google Analytics) כדי להבין איך משתמשים באתר ולשפר אותו. אפשר לאשר או לסרב — האתר עובד אותו דבר בכל מקרה. <a href="#" id="privacyLink">מדיניות פרטיות</a></p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-accept" id="cookieAccept">מאשר/ת</button>
+      <button type="button" class="cookie-decline" id="cookieDecline">מסרב/ת</button>
+    </div>
+  </div>
+  <dialog class="a11y-dialog" id="privacyDialog" aria-labelledby="privacyTitle">
+    <h2 id="privacyTitle">מדיניות פרטיות</h2>
+    <p>אתר זה מופעל על ידי ניר בירמן, סוכן פנסיוני ומתכנן פרישה. המדיניות מסבירה איזה מידע נאסף באתר וכיצד נעשה בו שימוש.</p>
+    <p><strong>טופס יצירת קשר:</strong> הפרטים שממלאים בטופס (שם, טלפון, נושא והערה) אינם נשמרים באתר, אלא נשלחים כהודעת וואטסאפ לניר בירמן לצורך חזרה לפנייה בלבד.</p>
+    <p><strong>קוקיס וסטטיסטיקות:</strong> באישורכם, האתר משתמש ב־Google Analytics לאיסוף נתוני שימוש אנונימיים־יחסית (כגון מספר מבקרים, מקור ההגעה ודפים נצפים) באמצעות קוקיס. לא נעשה שימוש בנתונים לפרסום מותאם אישית. ניתן לסרב בבאנר הקוקיס, או למחוק קוקיס מהדפדפן בכל עת.</p>
+    <p><strong>הגדרות נגישות:</strong> בחירות בתפריט הנגישות נשמרות מקומית בדפדפן שלכם בלבד ואינן נשלחות לשום גורם.</p>
+    <p><strong>פניות בנושא פרטיות:</strong> ניתן לפנות בטלפון <a href="tel:+972506532172">050-653-2172</a>.</p>
+    <p>המדיניות עודכנה בדצמבר 2026.</p>
+    <button type="button" id="privacyClose">סגירה</button>
+  </dialog>
+
   <footer>
     <div class="container footer-inner">
       <div><strong>ניר בירמן</strong> — סוכן פנסיוני ומתכנן פרישה</div>
@@ -746,7 +777,7 @@
         הבהרה משפטית: האמור בדף זה הינו מידע כללי בלבד ואינו מהווה ייעוץ/שיווק פנסיוני, ביטוחי, השקעות או ייעוץ מס אישי, ואינו תחליף לייעוץ מקצועי המתחשב בנתונים ובצרכים הייחודיים של כל אדם.
       </p>
       <div>© <span id="year"></span> ניר בירמן. כל הזכויות שמורות.</div>
-      <div><button type="button" class="footer-a11y" id="footerA11yBtn">הצהרת נגישות</button></div>
+      <div><button type="button" class="footer-a11y" id="footerA11yBtn">הצהרת נגישות</button> · <button type="button" class="footer-a11y" id="footerPrivacyBtn">מדיניות פרטיות</button></div>
     </div>
   </footer>
 
@@ -887,6 +918,49 @@
       document.getElementById('a11yStatementBtn').addEventListener('click', openStatement);
       document.getElementById('footerA11yBtn').addEventListener('click', openStatement);
       document.getElementById('a11yDialogClose').addEventListener('click', function () { dialog.close(); });
+    })();
+
+    // Google Analytics with cookie consent (loads only after approval)
+    (function () {
+      var GA_ID = 'G-BHX2XS8JWQ';
+      var banner = document.getElementById('cookieBanner');
+      var choice = localStorage.getItem('cookie-consent');
+      function loadGA() {
+        if (window.__gaLoaded) return;
+        window.__gaLoaded = true;
+        var sc = document.createElement('script');
+        sc.async = true;
+        sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        document.head.appendChild(sc);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', GA_ID, { anonymize_ip: true });
+        document.querySelectorAll('a[href*="wa.me"]').forEach(function (a) {
+          a.addEventListener('click', function () { gtag('event', 'whatsapp_click'); });
+        });
+        document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
+          a.addEventListener('click', function () { gtag('event', 'phone_click'); });
+        });
+        var form = document.getElementById('leadForm');
+        if (form) form.addEventListener('submit', function () { gtag('event', 'generate_lead'); });
+      }
+      if (choice === 'accepted') loadGA();
+      else if (!choice) banner.classList.add('show');
+      document.getElementById('cookieAccept').addEventListener('click', function () {
+        localStorage.setItem('cookie-consent', 'accepted');
+        banner.classList.remove('show');
+        loadGA();
+      });
+      document.getElementById('cookieDecline').addEventListener('click', function () {
+        localStorage.setItem('cookie-consent', 'declined');
+        banner.classList.remove('show');
+      });
+      var pDialog = document.getElementById('privacyDialog');
+      function openPrivacy(e) { if (e) e.preventDefault(); if (pDialog.showModal) pDialog.showModal(); else pDialog.setAttribute('open', ''); }
+      document.getElementById('privacyLink').addEventListener('click', openPrivacy);
+      document.getElementById('footerPrivacyBtn').addEventListener('click', openPrivacy);
+      document.getElementById('privacyClose').addEventListener('click', function () { pDialog.close(); });
     })();
   </script>
 </body>
