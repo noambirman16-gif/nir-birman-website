@@ -314,9 +314,38 @@
       .card, .btn, .wa-float, .faq-a, .faq-icon { transition: none; }
       .card:hover, .wa-float:hover { transform: none; }
     }
+
+    /* Accessibility */
+    .skip-link { position:absolute; top:-60px; right:16px; z-index:200; background:#0b1d3a; color:#fff; padding:10px 18px; border-radius:0 0 12px 12px; font-weight:700; transition:top .2s; }
+    .skip-link:focus { top:0; }
+    :focus-visible { outline:3px solid #d4a13e; outline-offset:2px; border-radius:4px; }
+    .a11y-btn { position:fixed; bottom:22px; right:22px; z-index:90; width:52px; height:52px; border-radius:50%; border:2px solid #fff; background:#0b5cad; color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(0,0,0,.3); }
+    .a11y-btn:hover { background:#094a8a; }
+    .a11y-panel { position:fixed; bottom:86px; right:22px; z-index:91; width:min(300px, calc(100vw - 44px)); background:#fff; color:#0f172a; border-radius:16px; box-shadow:0 16px 48px rgba(0,0,0,.3); padding:18px; display:none; }
+    .a11y-panel.open { display:block; }
+    .a11y-panel h2 { font-size:1.1rem; margin-bottom:12px; }
+    .a11y-panel button { display:block; width:100%; text-align:right; padding:11px 14px; margin-bottom:8px; border:1.5px solid #cbd5e1; border-radius:10px; background:#f8fafc; font:inherit; font-weight:600; cursor:pointer; }
+    .a11y-panel button[aria-pressed="true"] { background:#0b5cad; color:#fff; border-color:#0b5cad; }
+    .a11y-panel .a11y-row { display:flex; gap:8px; }
+    .a11y-panel .a11y-row button { text-align:center; }
+    body.a11y-contrast { background:#000 !important; color:#fff !important; }
+    body.a11y-contrast section, body.a11y-contrast .hero, body.a11y-contrast footer, body.a11y-contrast header { background:#000 !important; }
+    body.a11y-contrast p, body.a11y-contrast h1, body.a11y-contrast h2, body.a11y-contrast h3, body.a11y-contrast li, body.a11y-contrast span, body.a11y-contrast div, body.a11y-contrast label { color:#fff !important; }
+    body.a11y-contrast a { color:#ffd94d !important; }
+    body.a11y-contrast .card, body.a11y-contrast .form-card, body.a11y-contrast .checkup-box, body.a11y-contrast .hero-card, body.a11y-contrast .a11y-panel { background:#111 !important; border:1px solid #fff; }
+    body.a11y-contrast .a11y-panel button { background:#222; color:#fff; border-color:#fff; }
+    body.a11y-links a { text-decoration:underline !important; text-underline-offset:3px; background:#fff3b0; color:#0f172a !important; }
+    body.a11y-motion *, body.a11y-motion *::before, body.a11y-motion *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+    .a11y-dialog { border:none; border-radius:18px; padding:28px; max-width:min(560px, calc(100vw - 40px)); color:#0f172a; line-height:1.7; }
+    .a11y-dialog::backdrop { background:rgba(2,6,23,.6); }
+    .a11y-dialog h2 { margin-bottom:12px; }
+    .a11y-dialog button { margin-top:16px; padding:10px 22px; border:none; border-radius:10px; background:#0b1d3a; color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+    .footer-a11y { background:none; border:none; color:#cbd5e1; font:inherit; text-decoration:underline; cursor:pointer; padding:4px; }
+    @media (max-width:767px) { .a11y-btn { bottom:92px; } .a11y-panel { bottom:156px; } }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">דילוג לתוכן הראשי</a>
 
   <!-- Header -->
   <header>
@@ -337,7 +366,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- Hero Section -->
     <section class="hero">
       <div class="container hero-grid">
@@ -684,6 +713,32 @@
     </svg>
   </a>
 
+
+  <!-- Accessibility toolbar -->
+  <button class="a11y-btn" id="a11yBtn" type="button" aria-label="פתיחת תפריט נגישות" aria-expanded="false" aria-controls="a11yPanel">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.2" r="2.1"/><path d="M20.5 8.2c-2.7.7-5.6 1-8.5 1s-5.8-.3-8.5-1l-.5 2c2.4.6 4.9 1 7.3 1.1v3l-2 6.2h2.3l1.7-5h1.4l1.7 5h2.3l-2-6.2v-3c2.4-.1 4.9-.5 7.3-1.1l-.5-2z"/></svg>
+  </button>
+  <div class="a11y-panel" id="a11yPanel" role="region" aria-label="אפשרויות נגישות">
+    <h2>נגישות</h2>
+    <div class="a11y-row">
+      <button type="button" id="a11yFontUp">הגדלת טקסט +</button>
+      <button type="button" id="a11yFontDown">הקטנת טקסט −</button>
+    </div>
+    <button type="button" id="a11yContrast" aria-pressed="false">ניגודיות גבוהה</button>
+    <button type="button" id="a11yLinks" aria-pressed="false">הדגשת קישורים</button>
+    <button type="button" id="a11yMotion" aria-pressed="false">עצירת אנימציות</button>
+    <button type="button" id="a11yReset">איפוס הגדרות</button>
+    <button type="button" id="a11yStatementBtn">הצהרת נגישות</button>
+  </div>
+  <dialog class="a11y-dialog" id="a11yDialog" aria-labelledby="a11yDialogTitle">
+    <h2 id="a11yDialogTitle">הצהרת נגישות</h2>
+    <p>אנו רואים חשיבות רבה במתן שירות שוויוני ונגיש לכלל הגולשים, ופועלים להנגיש את האתר בהתאם לתקן הישראלי ת״י 5568 ולהנחיות WCAG 2.1 ברמה AA, ככל הניתן.</p>
+    <p>באתר הוטמעו בין היתר: ניווט מלא במקלדת, קישור דילוג לתוכן, תיאורי טקסט לתמונות, תוויות לטפסים, ניגודיות צבעים תקינה, ותפריט נגישות המאפשר הגדלת טקסט, ניגודיות גבוהה, הדגשת קישורים ועצירת אנימציות.</p>
+    <p>ייתכן שחלקים מסוימים באתר טרם הונגשו במלואם. אם נתקלתם בקושי בגלישה או שיש לכם הערה בנושא נגישות, נשמח שתפנו אלינו בטלפון <a href="tel:+972506532172">050-653-2172</a> או בוואטסאפ, ונטפל בפנייה בהקדם.</p>
+    <p>ההצהרה עודכנה בדצמבר 2026.</p>
+    <button type="button" id="a11yDialogClose">סגירה</button>
+  </dialog>
+
   <footer>
     <div class="container footer-inner">
       <div><strong>ניר בירמן</strong> — סוכן פנסיוני ומתכנן פרישה</div>
@@ -691,6 +746,7 @@
         הבהרה משפטית: האמור בדף זה הינו מידע כללי בלבד ואינו מהווה ייעוץ/שיווק פנסיוני, ביטוחי, השקעות או ייעוץ מס אישי, ואינו תחליף לייעוץ מקצועי המתחשב בנתונים ובצרכים הייחודיים של כל אדם.
       </p>
       <div>© <span id="year"></span> ניר בירמן. כל הזכויות שמורות.</div>
+      <div><button type="button" class="footer-a11y" id="footerA11yBtn">הצהרת נגישות</button></div>
     </div>
   </footer>
 
@@ -777,6 +833,61 @@
       formSuccess.classList.remove('visible');
       leadForm.style.display = '';
     });
+
+    // Accessibility toolbar
+    (function () {
+      var btn = document.getElementById('a11yBtn');
+      var panel = document.getElementById('a11yPanel');
+      var dialog = document.getElementById('a11yDialog');
+      var fontStep = parseInt(localStorage.getItem('a11y-font') || '0', 10);
+      function applyFont() {
+        document.documentElement.style.fontSize = (100 + fontStep * 10) + '%';
+        localStorage.setItem('a11y-font', String(fontStep));
+      }
+      function toggleClass(cls, key, el) {
+        var on = document.body.classList.toggle(cls);
+        el.setAttribute('aria-pressed', on ? 'true' : 'false');
+        localStorage.setItem(key, on ? '1' : '0');
+      }
+      [['a11y-contrast','a11yContrast'],['a11y-links','a11yLinks'],['a11y-motion','a11yMotion']].forEach(function (pair) {
+        if (localStorage.getItem(pair[0]) === '1') {
+          document.body.classList.add(pair[0]);
+          document.getElementById(pair[1]).setAttribute('aria-pressed', 'true');
+        }
+      });
+      applyFont();
+      btn.addEventListener('click', function () {
+        var open = panel.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'סגירת תפריט נגישות' : 'פתיחת תפריט נגישות');
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && panel.classList.contains('open')) {
+          panel.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+          btn.focus();
+        }
+      });
+      document.getElementById('a11yFontUp').addEventListener('click', function () { if (fontStep < 5) { fontStep++; applyFont(); } });
+      document.getElementById('a11yFontDown').addEventListener('click', function () { if (fontStep > -2) { fontStep--; applyFont(); } });
+      document.getElementById('a11yContrast').addEventListener('click', function () { toggleClass('a11y-contrast', 'a11y-contrast', this); });
+      document.getElementById('a11yLinks').addEventListener('click', function () { toggleClass('a11y-links', 'a11y-links', this); });
+      document.getElementById('a11yMotion').addEventListener('click', function () { toggleClass('a11y-motion', 'a11y-motion', this); });
+      document.getElementById('a11yReset').addEventListener('click', function () {
+        fontStep = 0; applyFont();
+        ['a11y-contrast','a11y-links','a11y-motion'].forEach(function (cls) {
+          document.body.classList.remove(cls);
+          localStorage.removeItem(cls);
+        });
+        ['a11yContrast','a11yLinks','a11yMotion'].forEach(function (id) {
+          document.getElementById(id).setAttribute('aria-pressed', 'false');
+        });
+      });
+      function openStatement() { if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', ''); }
+      document.getElementById('a11yStatementBtn').addEventListener('click', openStatement);
+      document.getElementById('footerA11yBtn').addEventListener('click', openStatement);
+      document.getElementById('a11yDialogClose').addEventListener('click', function () { dialog.close(); });
+    })();
   </script>
 </body>
 </html>
