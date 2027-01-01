@@ -13,6 +13,12 @@
   <meta property="og:title" content="ניר בירמן | סוכן פנסיוני ומתכנן פרישה" />
   <meta property="og:description" content="עושים סדר בפנסיה, בביטוחים ובמיסוי הפרישה — בגובה העיניים ובלי אותיות קטנות. לתיאום שיחה: 050-653-2172" />
   <meta property="og:url" content="https://nirbirman.com/" />
+  <meta property="og:image" content="https://nirbirman.com/og-image.svg" />
+  <meta property="og:image:alt" content="ניר בירמן | סוכן פנסיוני ומתכנן פרישה" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ניר בירמן | סוכן פנסיוני ומתכנן פרישה" />
+  <meta name="twitter:description" content="עושים סדר בפנסיה, בביטוחים ובמיסוי הפרישה — בגובה העיניים ובלי אותיות קטנות." />
+  <meta name="twitter:image" content="https://nirbirman.com/og-image.svg" />
   <link rel="canonical" href="https://nirbirman.com/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -353,6 +359,47 @@
     .cookie-accept { background:#d4a13e; color:#0b1d3a; }
     .cookie-decline { background:transparent; color:#e2e8f0; border-color:#64748b !important; }
     @media (max-width:767px) { .cookie-banner { bottom:84px; } }
+  
+    /* Readability (60+ audience) */
+    body { font-size: 1.06rem; }
+    .brand-sub { font-size: .92rem; color:#334155; }
+    .hero-badge { font-size:.98rem; color:#ffe1a1; }
+    .hero p { color:#e2e8f0; }
+    .section-tag { font-size:1.02rem; color:#8a5a00; }
+    .card p, .step p, .faq-a { font-size:1.04rem; color:#334155; }
+    .card ul { font-size:1rem; }
+    .topic-pill span { font-size:.95rem; color:#f6d58e; }
+    .form-card .sub, .form-note { font-size:.98rem; color:#334155; }
+    .form-group label { font-size:1rem; }
+    footer { font-size:.98rem; color:#cbd5e1; }
+    .disclaimer { color:#a8b6c8 !important; }
+    .stat span { font-size:.95rem; color:#e2e8f0; }
+    .hero-audience { font-size:1.08rem; font-weight:700; color:#ffe1a1; margin:-14px 0 24px; max-width:600px; }
+    .btn-wa { background:#25d366; color:#062b16; }
+    .btn-wa:hover { background:#1eb85a; }
+    .about-grid { display:grid; grid-template-columns:1fr; gap:28px; align-items:start; }
+    .about-box { background:#fff; border:1px solid var(--border); border-radius:18px; padding:28px; box-shadow:var(--shadow); }
+    .about-box p { color:#334155; margin-bottom:14px; font-size:1.05rem; }
+    .service-links { display:grid; grid-template-columns:1fr; gap:14px; }
+    .service-links a { display:block; background:var(--navy); color:#fff; padding:18px 20px; min-height:56px; border-radius:14px; font-weight:800; font-size:1.05rem; }
+    .service-links a span { display:block; font-weight:500; color:#cbd5e1; font-size:.98rem; margin-top:4px; }
+    .topic-pill { color:#fff; min-height:56px; }
+    .topic-pill:hover { border-color:var(--gold); }
+    .consent-note { font-size:.98rem; color:#334155; text-align:center; margin-top:12px; line-height:1.6; }
+    .consent-note button { background:none; border:none; color:var(--navy); font:inherit; font-weight:700; text-decoration:underline; cursor:pointer; padding:6px 2px; min-height:44px; }
+    /* Compact cookie banner: bottom bar, does not cover form */
+    .cookie-banner { bottom:0; left:0; right:0; transform:none; width:100%; border-radius:0; padding:10px 16px; }
+    .cookie-banner p { margin:0; font-size:.98rem; display:inline; }
+    .cookie-actions { display:inline-flex; gap:8px; margin-inline-start:12px; vertical-align:middle; }
+    .cookie-actions button { min-width:0; min-height:44px; padding:8px 18px; }
+    @media (min-width:768px){ .about-grid{grid-template-columns:1.2fr .8fr} .service-links{grid-template-columns:1fr 1fr} }
+    @media (max-width:767px){
+      .cookie-banner { bottom:64px; padding:10px 12px; }
+      .cookie-actions { display:flex; margin:8px 0 0; }
+      .cookie-actions button { flex:1; }
+      .btn, .faq-q, .check-item, .contact-link { min-height:54px; }
+      .nav-links a { min-height:48px; }
+    }
   </style>
 </head>
 <body>
@@ -370,6 +417,7 @@
         <a href="#services">תחומי התמחות</a>
         <a href="#checkup">בדיקת מוכנות</a>
         <a href="#tiktok">טיקטוק</a>
+        <a href="#about">אודות</a>
         <a href="#faq">שאלות נפוצות</a>
       </nav>
 
@@ -384,21 +432,18 @@
         <div>
           <div class="hero-badge">ביטוח • פנסיה • תכנון פרישה ומיסוי</div>
           <h1>
-            להפסיק לנחש מה יקרה עם הכסף שלך.<br />
+            להפסיק לנחש מה יקרה עם הכסף שלכם.<br />
             <span>להתחיל לתכנן חכם.</span>
           </h1>
           <p>
             רוב האנשים משלמים יותר מדי מס, מחזיקים בביטוחים כפולים או מגיעים לפרישה בלי לנצל את ההטבות שמגיעות להם בחוק. אני כאן כדי לעשות לכם סדר בתיק – בשפה פשוטה, בלי אותיות קטנות ובגובה העיניים.
           </p>
 
+          <p class="hero-audience">ליווי אישי לבני 60+ ולקראת פרישה, לעזיבת עבודה ולבדיקת התיק הפנסיוני</p>
           <div class="hero-actions">
             <a href="#contact" class="btn btn-primary">בדיקת תיק ותכנון פרישה</a>
-            <a href="https://www.tiktok.com/@nirbirman1" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-              </svg>
-              עמוד הטיקטוק שלי
-            </a>
+            <a href="tel:+972506532172" class="btn btn-outline">📞 התקשרו: <span dir="ltr">050-653-2172</span></a>
+            <a href="https://wa.me/972506532172?text=%D7%94%D7%99%D7%99%20%D7%A0%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%99%D7%97%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA" target="_blank" rel="noopener noreferrer" class="btn btn-wa">שליחת וואטסאפ</a>
           </div>
 
           <div class="hero-points">
@@ -489,37 +534,60 @@
       <div class="container">
         <div class="section-header">
           <span class="section-tag">צ׳ק-אפ מהיר ב-30 שניות</span>
-          <h2>האם התיק שלך דורש בדיקה?</h2>
-          <p>סמן את הסעיפים הרלוונטיים אליך וקבל אבחנה ראשונית במקום.</p>
+          <h2>האם התיק שלכם דורש בדיקה?</h2>
+          <p>סמנו את הסעיפים הרלוונטיים אליכם וקבלו אבחנה ראשונית במקום.</p>
         </div>
 
         <div class="checkup-box">
           <div class="check-list">
             <label class="check-item">
               <input type="checkbox" class="check-trigger" value="עזיבת עבודה / טופס 161" />
-              <span>עזבתי מקום עבודה בשנים האחרונות (או מתכנן לפרוש בקרוב) ולא בדקתי את משמעויות המס של הפיצויים וטופס 161.</span>
+              <span>עזבתם מקום עבודה בשנים האחרונות (או אתם מתכננים לפרוש בקרוב) ולא בדקתם את משמעויות המס של הפיצויים וטופס 161.</span>
             </label>
             <label class="check-item">
               <input type="checkbox" class="check-trigger" value="דמי ניהול ומסלולי השקעה" />
-              <span>לא בדקתי בשנה האחרונה כמה דמי ניהול יורדים לי מהפנסיה ומהקרן השתלמות, ובאיזה מסלול השקעה הכסף נמצא.</span>
+              <span>לא בדקתם בשנה האחרונה כמה דמי ניהול יורדים לכם מהפנסיה ומהקרן השתלמות, ובאיזה מסלול השקעה הכסף נמצא.</span>
             </label>
             <label class="check-item">
               <input type="checkbox" class="check-trigger" value="בדיקת כפל ביטוחים" />
-              <span>יורדים לי כמה חיובי ביטוח בחודש ואני לא בטוח שאין לי כפל ביטוחים או חוסר בכיסוי חשוב.</span>
+              <span>יורדים לכם כמה חיובי ביטוח בחודש ואתם לא בטוחים שאין לכם כפל ביטוחים או חוסר בכיסוי חשוב.</span>
             </label>
             <label class="check-item">
               <input type="checkbox" class="check-trigger" value="בדיקת מוטבים והפקדות" />
-              <span>לא וידאתי שההפקדות מהתלוש נכנסות בזמן ושסעיף המוטבים תואם לרצון שלי.</span>
+              <span>לא וידאתם שההפקדות מהתלוש נכנסות בזמן ושסעיף המוטבים תואם לרצון שלכם.</span>
             </label>
           </div>
 
           <div id="checkResult" class="check-result" aria-live="polite">
             <div>
-              <strong>זיהינו נקודות שיכולות להיות שוות לך אלפי שקלים</strong>
+              <strong>זיהינו נקודות שיכולות להיות שוות לכם אלפי שקלים</strong>
               <p id="checkDesc"></p>
             </div>
-            <a href="#contact" id="applyCheckBtn" class="btn btn-primary">בדוק לי את התיק</a>
+            <a href="#contact" id="applyCheckBtn" class="btn btn-primary">בדקו לי את התיק</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About + service pages -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">אודות ניר</span>
+          <h2>ניר בירמן — סוכן פנסיוני ומתכנן פרישה</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-box">
+            <p>אני ניר בירמן, סוכן פנסיוני בעל רישיון ומתכנן פרישה. אני מלווה אנשים לקראת פרישה, בעזיבת עבודה ובבדיקת התיק הפנסיוני והביטוחי — בשפה פשוטה, בגובה העיניים ובלי אותיות קטנות.</p>
+            <p>בטיקטוק (<span dir="ltr">@nirbirman1</span>) אני מסביר נושאים בפנסיה, בביטוח ובמיסוי פרישה ליותר מ־8,500 עוקבים. באתר הזה אפשר להתחיל מהצ׳ק־אפ המהיר, לקרוא על תחומי השירות, או לפנות ישירות בטלפון ובוואטסאפ.</p>
+            <p><strong>שקיפות:</strong> בשיחת ההיכרות נסביר מה כוללת הבדיקה, איך נקבע התשלום או התגמול, ומה כדאי להכין מראש — לפני שמתחייבים למשהו. הבדיקה עצמה אינה מחייבת החלפת חברה או מוצר.</p>
+          </div>
+          <nav class="service-links" aria-label="דפי שירות">
+            <a href="retirement-planning.html">תכנון פרישה<span>היערכות לפרישה, קצבה ומיסוי</span></a>
+            <a href="form-161.html">טופס 161 וקיבוע זכויות<span>עזיבת עבודה, פיצויים ופטורים</span></a>
+            <a href="pension-check.html">בדיקת תיק פנסיוני<span>דמי ניהול, מסלולים, הפקדות ומוטבים</span></a>
+            <a href="lost-funds.html">איתור כספים אבודים<span>קופות ישנות וחסכונות שנשכחו</span></a>
+          </nav>
         </div>
       </div>
     </section>
@@ -540,22 +608,10 @@
           </div>
 
           <div class="tiktok-topics">
-            <div class="topic-pill">
-              טופס 161: הטעות שעולה בעשרות אלפי שקלים
-              <span>פרישה ומס</span>
-            </div>
-            <div class="topic-pill">
-              מוטבים בפנסיה מול צוואה – מי קובע באמת?
-              <span>זכויות וניהול</span>
-            </div>
-            <div class="topic-pill">
-              למה לא כדאי להשאיר כסף ישן בלי בדיקה
-              <span>פנסיה וגמל</span>
-            </div>
-            <div class="topic-pill">
-              איך מזהים כפל ביטוחים בתוך 5 דקות
-              <span>ביטוחי בריאות</span>
-            </div>
+            <a class="topic-pill" href="https://www.tiktok.com/@nirbirman1" target="_blank" rel="noopener noreferrer">טופס 161: הטעות שעולה בעשרות אלפי שקלים <span>פרישה ומס · לצפייה בטיקטוק ←</span></a>
+            <a class="topic-pill" href="https://www.tiktok.com/@nirbirman1" target="_blank" rel="noopener noreferrer">מוטבים בפנסיה מול צוואה – מי קובע באמת? <span>זכויות וניהול · לצפייה בטיקטוק ←</span></a>
+            <a class="topic-pill" href="https://www.tiktok.com/@nirbirman1" target="_blank" rel="noopener noreferrer">למה לא כדאי להשאיר כסף ישן בלי בדיקה <span>פנסיה וגמל · לצפייה בטיקטוק ←</span></a>
+            <a class="topic-pill" href="https://www.tiktok.com/@nirbirman1" target="_blank" rel="noopener noreferrer">איך מזהים כפל ביטוחים בתוך 5 דקות <span>ביטוחי בריאות · לצפייה בטיקטוק ←</span></a>
           </div>
         </div>
       </div>
@@ -627,6 +683,26 @@
               בוודאי. הבדיקה נועדה קודם כל לשקף לכם את המצב הקיים. לפעמים הפתרון הוא דווקא לשפר תנאים או לעדכן מסלול בתוך הגוף הקיים, ולשמר פוליסות ותיקות עם תנאים שאסור לאבד.
             </div>
           </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false"><span>כמה עולה בדיקת התיק?</span><span class="faq-icon" aria-hidden="true">+</span></button>
+            <div class="faq-a">העלות תלויה בהיקף הבדיקה ובמורכבות התיק. בשיחת ההיכרות נסביר מראש מה כוללת הבדיקה, איך נקבע התשלום או התגמול, ומה העלות הצפויה — לפני שמתחייבים.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false"><span>האם חייבים להחליף חברה או מוצר?</span><span class="faq-icon" aria-hidden="true">+</span></button>
+            <div class="faq-a">לא. לפעמים נכון דווקא לשפר תנאים בתוך הגוף הקיים ולשמר פוליסות ותיקות. החלפה נעשית רק אם היא משתלמת לכם ובהסכמתכם.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false"><span>מה קורה בשיחת ההיכרות?</span><span class="faq-icon" aria-hidden="true">+</span></button>
+            <div class="faq-a">מבינים איפה אתם נמצאים היום — שכירים, עצמאים או לקראת פרישה — מה חשוב לכם לבדוק, ומה הצעד הבא. נסביר גם מה כדאי להכין מראש כדי שהבדיקה תהיה מדויקת.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false"><span>האם הבדיקה מחייבת?</span><span class="faq-icon" aria-hidden="true">+</span></button>
+            <div class="faq-a">לא. שיחת ההיכרות והבדיקה נועדו לתת לכם תמונה ברורה והמלצות. ההחלטה אם ומה לשנות היא שלכם.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false"><span>מה כדאי להכין לפני הבדיקה?</span><span class="faq-icon" aria-hidden="true">+</span></button>
+            <div class="faq-a">אם יש לכם — דוחות שנתיים מקרנות הפנסיה והגמל, תלוש שכר אחרון, וטופס 161 אם עזבתם עבודה. אם אין, לא נורא: בשיחת ההיכרות נסביר איך שולפים תמונת מצב מהמסלקה הפנסיונית ומהר הביטוח.</div>
+          </div>
         </div>
       </div>
     </section>
@@ -635,8 +711,8 @@
     <section id="contact" class="contact-section">
       <div class="container contact-grid">
         <div class="contact-info">
-          <span class="section-tag" style="color: var(--gold);">בואו נעשה סדר בכסף שלך</span>
-          <h2>רוצה לבדוק את התיק הפנסיוני או לתכנן פרישה?</h2>
+          <span class="section-tag" style="color: var(--gold);">בואו נעשה סדר בכסף שלכם</span>
+          <h2>רוצים לבדוק את התיק הפנסיוני או לתכנן פרישה?</h2>
           <p>
             השאירו פרטים בטופס או שלחו הודעה ישירה בוואטסאפ, ונחזור אליכם לשיחת היכרות קצרה ללא התחייבות.
           </p>
@@ -653,6 +729,9 @@
             <a href="https://www.tiktok.com/@nirbirman1" target="_blank" rel="noopener noreferrer" class="contact-link">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
               <span dir="ltr">@nirbirman1 (TikTok)</span>
+            </a>
+            <a href="https://www.instagram.com/nirbirman/" target="_blank" rel="noopener noreferrer" class="contact-link">
+              <span>אינסטגרם: <span dir="ltr">@nirbirman</span></span>
             </a>
           </div>
         </div>
@@ -673,7 +752,7 @@
             </div>
 
             <div class="form-group">
-              <label for="topic">במה אוכל לעזור?</label>
+              <label for="topic">במה אפשר לעזור לכם?</label>
               <select id="topic" name="topic">
                 <option value="בדיקת תיק ביטוח ופנסיה">בדיקת תיק ביטוח ופנסיה</option>
                 <option value="תכנון פרישה וטופס 161">תכנון פרישה וטופס 161</option>
@@ -684,13 +763,13 @@
 
             <div class="form-group">
               <label for="notes">הערה (אופציונלי)</label>
-              <textarea id="notes" name="notes" rows="2" placeholder="אפשר לכתוב בקצרה מה מעניין אותך לבדוק..."></textarea>
+              <textarea id="notes" name="notes" rows="2" placeholder="אפשר לכתוב בקצרה מה מעניין אתכם לבדוק..."></textarea>
             </div>
 
             <button type="submit" class="btn btn-dark form-submit">
               שליחת פרטים ותיאום שיחה
             </button>
-            <p class="form-note">השליחה מתבצעת בוואטסאפ ישירות לניר.</p>
+            <p class="consent-note">בלחיצה על שליחה אתם מסכימים שהפרטים יישלחו בוואטסאפ ישירות לניר בירמן לצורך חזרה לפנייה. <button type="button" id="formPrivacyBtn">מדיניות פרטיות</button></p>
           </form>
 
           <div id="formSuccess" class="form-success" aria-live="polite">
@@ -753,7 +832,7 @@
 
   <!-- Cookie consent + privacy -->
   <div class="cookie-banner" id="cookieBanner" role="region" aria-label="אישור שימוש בקוקיס">
-    <p>האתר משתמש בקוקיס לצורך סטטיסטיקות מבקרים (Google Analytics) כדי להבין איך משתמשים באתר ולשפר אותו. אפשר לאשר או לסרב — האתר עובד אותו דבר בכל מקרה. <a href="#" id="privacyLink">מדיניות פרטיות</a></p>
+    <p>קוקיס לסטטיסטיקות מבקרים (Google Analytics). אפשר לאשר או לסרב — האתר עובד אותו דבר. <a href="#" id="privacyLink">מדיניות פרטיות</a></p>
     <div class="cookie-actions">
       <button type="button" class="cookie-accept" id="cookieAccept">מאשר/ת</button>
       <button type="button" class="cookie-decline" id="cookieDecline">מסרב/ת</button>
@@ -777,6 +856,7 @@
         הבהרה משפטית: האמור בדף זה הינו מידע כללי בלבד ואינו מהווה ייעוץ/שיווק פנסיוני, ביטוחי, השקעות או ייעוץ מס אישי, ואינו תחליף לייעוץ מקצועי המתחשב בנתונים ובצרכים הייחודיים של כל אדם.
       </p>
       <div>© <span id="year"></span> ניר בירמן. כל הזכויות שמורות.</div>
+      <div><a href="retirement-planning.html" style="text-decoration:underline">תכנון פרישה</a> · <a href="form-161.html" style="text-decoration:underline">טופס 161 וקיבוע זכויות</a> · <a href="pension-check.html" style="text-decoration:underline">בדיקת תיק פנסיוני</a> · <a href="lost-funds.html" style="text-decoration:underline">איתור כספים אבודים</a></div>
       <div><button type="button" class="footer-a11y" id="footerA11yBtn">הצהרת נגישות</button> · <button type="button" class="footer-a11y" id="footerPrivacyBtn">מדיניות פרטיות</button></div>
     </div>
   </footer>
@@ -803,7 +883,7 @@
 
       if (selected.length > 0) {
         checkResult.classList.add('visible');
-        checkDesc.textContent = 'סימנת ' + selected.length + ' נושאים לבדיקה: ' + selected.join(', ') + '.';
+        checkDesc.textContent = 'סימנתם ' + selected.length + ' נושאים לבדיקה: ' + selected.join(', ') + '.';
         var generated = 'אשמח לבדוק: ' + selected.join(', ');
         // ממלאים את ההערה רק אם היא ריקה או שהיא נוצרה מהצ'ק-אפ, כדי לא לדרוס טקסט שהמשתמש כתב
         if (notesField.value === '' || notesField.value === notesFromCheckup) {
@@ -960,6 +1040,7 @@
       function openPrivacy(e) { if (e) e.preventDefault(); if (pDialog.showModal) pDialog.showModal(); else pDialog.setAttribute('open', ''); }
       document.getElementById('privacyLink').addEventListener('click', openPrivacy);
       document.getElementById('footerPrivacyBtn').addEventListener('click', openPrivacy);
+      var fpb=document.getElementById('formPrivacyBtn'); if(fpb) fpb.addEventListener('click', openPrivacy);
       document.getElementById('privacyClose').addEventListener('click', function () { pDialog.close(); });
     })();
   </script>
